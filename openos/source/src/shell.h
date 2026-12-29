@@ -104,7 +104,7 @@ int Shell::cmd(vector<string> a,const string&in,string&out){
   else if(c=="free")out+="Memory free  "+std::to_string(freeRam()/1024)+" KB\nBiggest gap  "+std::to_string(bigRam()/1024)+" KB\nDisk used    "+std::to_string(diskUsed()/1024)+" of "+std::to_string(diskAll()/1024)+" KB\n";
   else if(c=="uptime"){ uint32_t s=millis()/1000; char b[40]; snprintf(b,sizeof b,"%u h %u min %u s\n",(unsigned)(s/3600),(unsigned)(s/60%60),(unsigned)(s%60)); out+=b; }
   else if(c=="env"){ for(auto&e:env)out+=e.first+"="+e.second+"\n"; }
-  else if(c=="about")out+="openOS 1.4 for " BOARD "\n7 apps, 320 x 240 screen\n";
+  else if(c=="about")out+="openOS 1.0 for " BOARD "\n7 apps, 320 x 240 screen\n";
   else if(c=="clear")cleared=true;
   else if(c=="reboot"){
 #ifndef SIM

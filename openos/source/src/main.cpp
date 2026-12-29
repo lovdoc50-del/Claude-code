@@ -174,7 +174,7 @@ static string tzName(){ char b[16]; int m=abs(S.tz); snprintf(b,sizeof b,"UTC%c%
 static void step(int y,const string&a,const string&b,int id){ text(F_M,14,y+10,a,INK); text(F_M,218,y+10,b,MID,C); button(140,y+5,34,30,"-",id); button(262,y+5,44,30,"+",id+1); cv.drawFastHLine(12,y+40,W-24,(uint32_t)LINE); }
 static void drawSet(){ LISTH=H-BAR; if(page==2){ text(F_M,12,BAR+6,fitTo(F_M,"Password for "+ssid_,W-24),INK); cv.drawRoundRect(10,BAR+32,W-20,32,8,(uint32_t)LINE); string p=pass_; while(tw(F_M,p)>W-46)p.erase(0,1); int x=text(F_M,18,BAR+38,p,INK); cv.fillRect(x+1,BAR+39,2,17,(uint32_t)ACC); drawKeys("join"); return; }
   clip(0,BAR,W,LISTH); int y=BAR-scroll; if(page==1){ for(size_t i=0;i<nets.size();i++,y+=41)row(y,nets[i],nets[i]==S.ssid&&wifiUp()?"On":"",100+i); if(nets.empty())text(F_M,W/2,110,"No networks found",MID,C); scrollMax=std::max(0,(int)nets.size()*41-LISTH); noclip(); return; }
-  row(y,"Theme",S.dark?"Dark":"Light",0); y+=41; step(y,"Brightness",std::to_string(S.bright*100/255)+"%",1); y+=41; row(y,"Sound",S.sound?"On":"Off",3); y+=41; row(y,"Wi-Fi",wifiUp()?S.ssid:"Not connected",4); y+=41; step(y,"Time zone",tzName(),5); y+=41; step(y,"Hour",timeOk()?shortDate("%H"):"--",7); y+=41; step(y,"Minute",timeOk()?shortDate("%M"):"--",9); y+=41; row(y,"Disk",std::to_string(diskUsed()/1024)+" of "+std::to_string(diskAll()/1024)+" KB",11); y+=41; row(y,"About","openOS 1.4",11); int rows=9;
+  row(y,"Theme",S.dark?"Dark":"Light",0); y+=41; step(y,"Brightness",std::to_string(S.bright*100/255)+"%",1); y+=41; row(y,"Sound",S.sound?"On":"Off",3); y+=41; row(y,"Wi-Fi",wifiUp()?S.ssid:"Not connected",4); y+=41; step(y,"Time zone",tzName(),5); y+=41; step(y,"Hour",timeOk()?shortDate("%H"):"--",7); y+=41; step(y,"Minute",timeOk()?shortDate("%M"):"--",9); y+=41; row(y,"Disk",std::to_string(diskUsed()/1024)+" of "+std::to_string(diskAll()/1024)+" KB",11); y+=41; row(y,"About","openOS 1.0",11); int rows=9;
 #ifdef CYD
   y+=41; row(y,"Screen setup","Touch and colours",12); rows++;
 #endif
@@ -243,7 +243,7 @@ static void boot(){
 #else
   cv.fillScreen((uint32_t)BG); text(F_B,W/2,108,"openOS",INK,C); cv.pushSprite(0,0);
 #endif
-  termPrint("openOS 1.4. Type help."); wifiStart();
+  termPrint("openOS 1.0. Type help."); wifiStart();
   sh.live=[](const string&s){ termPrint(s); draw(); };
   sh.stop=[]{ static uint32_t t=0; if(millis()-t<30)return false; t=millis(); M5.update(); delay(1); auto d=M5.Touch.getDetail(); if(!(d.isPressed()&&d.y<BAR&&d.x>W-60))return false; while(M5.Touch.getCount()){ M5.update(); delay(10); } return true; };
 }
